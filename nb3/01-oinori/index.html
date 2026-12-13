@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4ec">
+  <meta name="description" content="就活でお祈りされるたびに、本当に神になっていく。約2分で遊べる、不採用吸収型・超進化クリッカー。">
+  <title>お祈りメールで神になるゲーム</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-mail" viewBox="0 0 32 26"><rect x="2" y="3" width="28" height="20" rx="1"/><path d="m3 4 13 10L29 4"/></symbol>
+    <symbol id="icon-plane" viewBox="0 0 32 32"><path d="M29 3 3 13l10 5 5 10L29 3Z"/><path d="M13 18 29 3M13 18l-1 9 6-7"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="m11 4-5 4H3v8h3l5 4V4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-cross" d="m16 9 5 6m0-6-5 6"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <main id="game" class="game-shell" data-phase="idle" data-stage="1" data-count="0">
+    <header class="header">
+      <div class="brand"><svg class="brand-icon icon"><use href="#icon-mail"/></svg><h1>お祈りメールで神になるゲーム</h1></div>
+      <button id="sound-toggle" class="sound-toggle" type="button" aria-label="音をオンにする" aria-pressed="false"><svg class="icon"><use href="#icon-sound"/></svg><span id="sound-label">OFF</span></button>
+    </header>
+
+    <div class="game-content">
+      <section class="intro" aria-label="就活と進化の状況">
+        <div class="headline"><h2>お祈りされるほど、<br><span>神に近づく。</span></h2></div>
+        <div class="score"><div class="score-label">不採用社数</div><div class="score-number"><strong id="count">00</strong><span>/ 100<span class="unit">社</span></span></div></div>
+        <div class="prayer-panel"><div class="gauge-label"><span>集まった祈り</span><span><b id="prayer-count">0</b> / 100</span></div><div class="prayer-meter" role="progressbar" aria-label="集まった祈り" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="prayer-fill"></div></div><div id="next-evolution" class="next-evolution">覚醒まで、あと10社</div></div>
+      </section>
+
+      <section class="playfield" aria-label="主人公と受信メール">
+        <div class="scene-wrap">
+          <canvas id="scene" role="img" aria-label="小さな部屋でパソコンに向かう、黒いスーツの就活生"></canvas>
+          <div class="scene-topline"><span id="stage-number">STAGE 01</span><span id="scene-status"><i></i>就活中</span></div>
+          <div id="quote" class="quote">まずは、一社。</div>
+          <div class="scene-caption"><span></span><strong id="stage-name">普通の就活生</strong><span></span></div>
+          <div id="absorb-number" class="absorb-number" aria-hidden="true"></div>
+          <div id="evolution" class="evolution" aria-hidden="true"><div class="evolution-inner"><span id="evolution-kicker">祈りが、力に変わる。</span><strong id="evolution-name"></strong><span id="evolution-detail"></span></div></div>
+        </div>
+
+        <aside class="inbox" aria-label="届いたメール">
+          <div class="inbox-heading"><svg class="icon"><use href="#icon-mail"/></svg><h3>受信トレイ</h3><span id="inbox-badge">0</span></div>
+          <article id="mail" class="mail is-empty">
+            <div class="mail-sender"><span class="sender-avatar" aria-hidden="true"><svg class="icon"><use href="#icon-mail"/></svg></span><div><strong id="mail-company">採用担当からあなたへ</strong><span id="mail-to">to 自分</span></div><span id="mail-time">未受信</span></div>
+            <h4 id="mail-subject">就活、はじめます。</h4>
+            <div id="mail-body" class="mail-body">「応募する」を押すと、<br>あなた宛てのお祈りが届きます。</div>
+            <p id="mail-prayer" class="mail-prayer"><span id="prayer-prefix">そのお祈りが、</span><mark id="prayer-word">神の力</mark><span id="prayer-suffix">になるらしい。</span></p>
+            <div id="mail-status" class="mail-status"><span></span><span></span><span></span></div>
+          </article>
+          <div id="mail-batch" class="mail-batch">まずは1社、応募してみよう。</div>
+        </aside>
+      </section>
+
+      <div class="action-area"><button id="apply" class="apply-button" type="button"><svg class="icon apply-icon"><use href="#icon-plane"/></svg><span id="apply-label">応募する</span><span id="apply-batch" class="apply-batch">+1<span>社</span></span><span class="button-progress"></span></button><p id="action-hint" class="action-hint"><span></span>あなたの不採用が、神の力になる。<span></span></p></div>
+
+      <nav class="evolution-track" aria-label="進化の道筋"><ol><li data-step="1" class="current"><span class="stage-dot"></span><span>就活生</span></li><li data-step="2"><span class="stage-dot"></span><span>覚醒</span></li><li data-step="3"><span class="stage-dot"></span><span>巨大化</span></li><li data-step="4"><span class="stage-dot"></span><span>宇宙</span></li><li data-step="5"><span class="stage-dot"></span><span>神</span></li></ol></nav>
+    </div>
+    <div id="ending" class="ending" hidden><div class="ending-orbit" aria-hidden="true"></div><p>無職の神、誕生。</p><button id="restart" type="button">もう一度就活する<svg class="icon"><use href="#icon-arrow"/></svg></button></div>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+  <div id="particles" class="particles" aria-hidden="true"></div>
+  <noscript>このゲームを遊ぶには、JavaScriptを有効にしてください。</noscript>
+  <script type="module" src="./js/main.js"></script>
+<script type="module" src="./game-social/client.mjs" data-game-social-config="./game-social/config.json" data-game-social="game-social-runtime-v1"></script>
+</body>
+</html>
